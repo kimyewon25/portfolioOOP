@@ -1,0 +1,89 @@
+import Head from 'next/head'
+import dynamic from 'next/dynamic'
+import NavBar from '../navbar'
+import { Box, Container, useColorModeValue } from '@chakra-ui/react'
+import Footer from '../footer'
+import VoxelBunnyLoader from '../voxel-bunny-loader'
+import DarkVeil from '../dark-veil'
+
+const LazyVoxelBunny = dynamic(() => import('../voxel-bunny'), {
+  ssr: false,
+  loading: () => <VoxelBunnyLoader />
+})
+
+const Main = ({ children, router }) => {
+  const isLight = useColorModeValue(true, false)
+  const heroBaseGradient = useColorModeValue(
+    'linear-gradient(180deg, #e2efe9 0%, #ebe7dc 55%, #f0e7db 100%)',
+    'linear-gradient(180deg, #070b10 0%, #0d1218 48%, #14171c 100%)'
+  )
+  const bottomFadeGradient = useColorModeValue(
+    'linear-gradient(180deg, rgba(240, 231, 219, 0) 0%, rgba(240, 231, 219, 0.7) 65%, #f0e7db 100%)',
+    'linear-gradient(180deg, rgba(20, 23, 28, 0) 0%, rgba(20, 23, 28, 0.72) 65%, #14171c 100%)'
+  )
+
+  return (
+    <Box as="main" pb={8} position="relative" overflowX="clip">
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="description"
+          content="김예원 (Yewon Kim) - 한국외국어대학교 ELLT학과 & 컴퓨터공학부 포트폴리오"
+        />
+        <meta name="author" content="김예원 (Yewon Kim)" />
+        <meta property="og:site_name" content="김예원 (Yewon Kim)" />
+        <meta property="og:title" content="김예원 (Yewon Kim) - Homepage" />
+        <meta property="og:type" content="website" />
+        <title>김예원 (Yewon Kim) - Homepage</title>
+      </Head>
+
+      {/* 상단 DarkVeil 배경 + 하단 끊김 없는 그라데이션 연결 (마우스 인터랙션 OFF) */}
+      <Box
+        position="absolute"
+        top={0}
+        left={0}
+        right={0}
+        h={{ base: '660px', md: '860px' }}
+        zIndex={0}
+        pointerEvents="none"
+        bg={heroBaseGradient}
+        overflow="hidden"
+      >
+        <DarkVeil
+          color="#81e6d9"
+          mouseInteraction={false}
+          mouseStrength={0}
+          lightMode={isLight}
+          opacity={isLight ? 0.65 : 1}
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0) 100%)',
+            maskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0) 100%)'
+          }}
+        />
+        <Box
+          position="absolute"
+          left={0}
+          right={0}
+          bottom={0}
+          h="45%"
+          pointerEvents="none"
+          bg={bottomFadeGradient}
+        />
+      </Box>
+
+      <NavBar path={router.asPath} />
+
+      <Container maxW="container.md" pt={14} position="relative" zIndex={1}>
+        <LazyVoxelBunny />
+
+        {children}
+
+        <Footer />
+      </Container>
+    </Box>
+  )
+}
+
+export default Main

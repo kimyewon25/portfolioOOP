@@ -14,12 +14,16 @@ const LazyVoxelBunny = dynamic(() => import('../voxel-bunny'), {
 const Main = ({ children, router }) => {
   const isLight = useColorModeValue(true, false)
   const heroBaseGradient = useColorModeValue(
-    'linear-gradient(180deg, #e2efe9 0%, #ebe7dc 55%, #f0e7db 100%)',
-    'linear-gradient(180deg, #070b10 0%, #0d1218 48%, #14171c 100%)'
+    'linear-gradient(180deg, #e7ece6 0%, #ede8dd 55%, #f0e7db 100%)',
+    'linear-gradient(180deg, #070a0f 0%, #0d1117 48%, #14171c 100%)'
+  )
+  const dimOverlay = useColorModeValue(
+    'rgba(240, 231, 219, 0.35)',
+    'rgba(10, 13, 18, 0.36)'
   )
   const bottomFadeGradient = useColorModeValue(
-    'linear-gradient(180deg, rgba(240, 231, 219, 0) 0%, rgba(240, 231, 219, 0.7) 65%, #f0e7db 100%)',
-    'linear-gradient(180deg, rgba(20, 23, 28, 0) 0%, rgba(20, 23, 28, 0.72) 65%, #14171c 100%)'
+    'linear-gradient(180deg, rgba(240, 231, 219, 0) 0%, rgba(240, 231, 219, 0.78) 62%, #f0e7db 100%)',
+    'linear-gradient(180deg, rgba(20, 23, 28, 0) 0%, rgba(20, 23, 28, 0.8) 62%, #14171c 100%)'
   )
 
   return (
@@ -54,13 +58,21 @@ const Main = ({ children, router }) => {
           mouseInteraction={false}
           mouseStrength={0}
           lightMode={isLight}
-          opacity={isLight ? 0.65 : 1}
+          brightness={0.82}
+          opacity={isLight ? 0.48 : 0.78}
           style={{
             WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0) 100%)',
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 42%, rgba(0,0,0,0.3) 76%, rgba(0,0,0,0) 100%)',
             maskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0) 100%)'
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 42%, rgba(0,0,0,0.3) 76%, rgba(0,0,0,0) 100%)'
           }}
+        />
+        {/* 배경 딤드(Dimmed) 레이어 */}
+        <Box
+          position="absolute"
+          inset={0}
+          pointerEvents="none"
+          bg={dimOverlay}
         />
         <Box
           position="absolute"

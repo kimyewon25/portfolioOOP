@@ -1,7 +1,5 @@
 # 김예원 (Yewon Kim) Portfolio
 
-[craftz.dog](https://www.craftz.dog/) ([craftzdog-homepage](https://github.com/craftzdog/craftzdog-homepage)) 스타일을 기반으로 제작한 단일 메인페이지 포트폴리오입니다.
-
 - **Tech Stack**: Next.js (Static Export), Chakra UI, Three.js (`public/bunny.glb`), Framer Motion
 - **3D Model**: `public/bunny.glb` (마우스 드래그 및 휠 줌 지원)
 - **Profile Image**: `public/me.jpg`
@@ -47,9 +45,3 @@ git branch -M main
 git remote add origin https://github.com/kimyewon25/portfolio.git
 git push -u origin main
 ```
-
----
-
-## License & Credit
-
-Design inspired by [Takuya Matsuyama's Homepage](https://github.com/craftzdog/craftzdog-homepage) (with custom 3D model `bunny.glb`).

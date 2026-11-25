@@ -1,9 +1,8 @@
 import Logo from './logo'
 import {
-  Container,
   Box,
   Link,
-  Stack,
+  HStack,
   Heading,
   Flex,
   Menu,
@@ -30,63 +29,75 @@ const NavBar = props => {
       zIndex={10}
       {...props}
     >
-      <Container
-        display="flex"
-        p={2}
-        maxW="container.md"
-        wrap="wrap"
+      <Flex
+        w="100%"
+        maxW="1280px"
+        mx="auto"
+        px={{ base: 4, md: 8, lg: 12 }}
+        h="56px"
         align="center"
         justify="space-between"
+        wrap="nowrap"
       >
-        <Flex align="center" mr={5}>
-          <Heading as="h1" size="lg" letterSpacing={'tighter'}>
+        <Flex align="center" flexShrink={0}>
+          <Heading as="h1" size="md" letterSpacing="tighter" whiteSpace="nowrap">
             <Logo />
           </Heading>
+
+          <HStack
+            as="nav"
+            display={{ base: 'none', md: 'flex' }}
+            ml={{ md: 4, lg: 8 }}
+            spacing={{ md: 1, lg: 3 }}
+            whiteSpace="nowrap"
+          >
+            <Link href="#about" px={2} py={1} fontSize="sm" color={linkColor}>
+              About
+            </Link>
+            <Link href="#bio" px={2} py={1} fontSize="sm" color={linkColor}>
+              Bio
+            </Link>
+            <Link href="#projects" px={2} py={1} fontSize="sm" color={linkColor}>
+              Project
+            </Link>
+            <Link href="#language" px={2} py={1} fontSize="sm" color={linkColor}>
+              Language
+            </Link>
+            <Link
+              href="#certifications"
+              px={2}
+              py={1}
+              fontSize="sm"
+              color={linkColor}
+            >
+              Certifications
+            </Link>
+            <Link
+              href="https://www.instagram.com/ye.onia"
+              target="_blank"
+              rel="noopener noreferrer"
+              display="inline-flex"
+              alignItems="center"
+              style={{ gap: 4 }}
+              px={2}
+              py={1}
+              fontSize="sm"
+              color={linkColor}
+            >
+              <IoLogoInstagram />
+              Instagram
+            </Link>
+          </HStack>
         </Flex>
 
-        <Stack
-          direction={{ base: 'column', md: 'row' }}
-          display={{ base: 'none', md: 'flex' }}
-          width={{ base: 'full', md: 'auto' }}
-          alignItems="center"
-          flexGrow={1}
-          mt={{ base: 4, md: 0 }}
-          spacing={4}
-        >
-          <Link href="#about" p={2} color={linkColor}>
-            About
-          </Link>
-          <Link href="#bio" p={2} color={linkColor}>
-            Bio
-          </Link>
-          <Link href="#projects" p={2} color={linkColor}>
-            Project
-          </Link>
-          <Link href="#certifications" p={2} color={linkColor}>
-            Certifications
-          </Link>
-          <Link
-            href="https://www.instagram.com/ye.onia"
-            target="_blank"
-            rel="noopener noreferrer"
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            p={2}
-            color={linkColor}
-          >
-            <IoLogoInstagram />
-            Instagram
-          </Link>
-        </Stack>
-
-        <Box flex={1} align="right">
+        <Flex align="center" flexShrink={0}>
           <ThemeToggleButton />
 
           <Box ml={2} display={{ base: 'inline-block', md: 'none' }}>
             <Menu isLazy id="navbar-menu">
               <MenuButton
                 as={IconButton}
+                size="sm"
                 icon={<HamburgerIcon />}
                 variant="outline"
                 aria-label="Options"
@@ -96,10 +107,13 @@ const NavBar = props => {
                   About
                 </MenuItem>
                 <MenuItem as={Link} href="#bio">
-                  Bio & Activities
+                  Bio &amp; Activities
                 </MenuItem>
                 <MenuItem as={Link} href="#projects">
                   Featured Project
+                </MenuItem>
+                <MenuItem as={Link} href="#language">
+                  Language
                 </MenuItem>
                 <MenuItem as={Link} href="#certifications">
                   Certifications
@@ -110,8 +124,8 @@ const NavBar = props => {
               </MenuList>
             </Menu>
           </Box>
-        </Box>
-      </Container>
+        </Flex>
+      </Flex>
     </Box>
   )
 }

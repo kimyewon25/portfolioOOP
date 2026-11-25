@@ -216,10 +216,101 @@ const Home = () => {
         {/* 추후 다른 프로젝트를 추가할 때 위 Box 블록을 복사해서 아래에 이어 붙일 수 있습니다. */}
       </Section>
 
-      {/* 자격증 및 어학 (Certifications & Language) 섹션 */}
+      {/* 사용 가능 언어 (Language) 섹션 */}
+      <Section id="language" delay={0.28}>
+        <Heading as="h3" variant="section-title">
+          Language
+        </Heading>
+        <SimpleGrid columns={{ base: 1, sm: 3 }} spacing={3}>
+          <Box
+            p={4}
+            borderRadius="lg"
+            bg={cardBg}
+            borderWidth="1px"
+            borderColor={cardBorder}
+            css={{ backdropFilter: "blur(6px)" }}
+          >
+            <Flex align="center" gap={2} mb={3} h="32px">
+              <Box
+                as="img"
+                src={`${basePath}/icons/html5.svg`}
+                alt="HTML5"
+                w="28px"
+                h="28px"
+              />
+              <Box
+                as="img"
+                src={`${basePath}/icons/css3.svg`}
+                alt="CSS3"
+                w="28px"
+                h="28px"
+              />
+              <Box
+                as="img"
+                src={`${basePath}/icons/javascript.svg`}
+                alt="JavaScript"
+                w="28px"
+                h="28px"
+              />
+            </Flex>
+            <Text fontWeight="bold">HTML, CSS, JS</Text>
+            <Text fontSize="xs" color={subTextColor} mt={1}>
+              Web Frontend
+            </Text>
+          </Box>
+
+          <Box
+            p={4}
+            borderRadius="lg"
+            bg={cardBg}
+            borderWidth="1px"
+            borderColor={cardBorder}
+            css={{ backdropFilter: "blur(6px)" }}
+          >
+            <Flex align="center" mb={3} h="32px">
+              <Box
+                as="img"
+                src={`${basePath}/icons/java.svg`}
+                alt="Java"
+                w="30px"
+                h="30px"
+              />
+            </Flex>
+            <Text fontWeight="bold">Java</Text>
+            <Text fontSize="xs" color={subTextColor} mt={1}>
+              Object-Oriented
+            </Text>
+          </Box>
+
+          <Box
+            p={4}
+            borderRadius="lg"
+            bg={cardBg}
+            borderWidth="1px"
+            borderColor={cardBorder}
+            css={{ backdropFilter: "blur(6px)" }}
+          >
+            <Flex align="center" mb={3} h="32px">
+              <Box
+                as="img"
+                src={`${basePath}/icons/python.svg`}
+                alt="Python"
+                w="30px"
+                h="30px"
+              />
+            </Flex>
+            <Text fontWeight="bold">Python</Text>
+            <Text fontSize="xs" color={subTextColor} mt={1}>
+              Data &amp; AI
+            </Text>
+          </Box>
+        </SimpleGrid>
+      </Section>
+
+      {/* 자격증 및 어학 (Certifications) 섹션 */}
       <Section id="certifications" delay={0.3}>
         <Heading as="h3" variant="section-title">
-          Certifications &amp; Language
+          Certifications
         </Heading>
         <SimpleGrid columns={{ base: 1, sm: 3 }} spacing={3}>
           <Box
@@ -262,7 +353,7 @@ const Home = () => {
             borderColor={cardBorder}
           >
             <Badge colorScheme="purple" mb={2}>
-              Language
+              English
             </Badge>
             <Text fontWeight="bold">TOEIC 945</Text>
             <Text fontSize="xs" color={subTextColor} mt={1}>

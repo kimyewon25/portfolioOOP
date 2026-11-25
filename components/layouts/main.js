@@ -12,6 +12,7 @@ const LazyVoxelBunny = dynamic(() => import('../voxel-bunny'), {
 })
 
 const Main = ({ children, router }) => {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
   const isLight = useColorModeValue(true, false)
   const heroBaseGradient = useColorModeValue(
     'linear-gradient(180deg, #e7ece6 0%, #ede8dd 55%, #f0e7db 100%)',
@@ -38,6 +39,8 @@ const Main = ({ children, router }) => {
         <meta property="og:site_name" content="김예원 (Yewon Kim)" />
         <meta property="og:title" content="김예원 (Yewon Kim) - Homepage" />
         <meta property="og:type" content="website" />
+        <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
+        <link rel="apple-touch-icon" href={`${basePath}/favicon.svg`} />
         <title>김예원 (Yewon Kim) - Homepage</title>
       </Head>
 
@@ -55,6 +58,7 @@ const Main = ({ children, router }) => {
       >
         <DarkVeil
           color="#81e6d9"
+          speed={0.68}
           mouseInteraction={false}
           mouseStrength={0}
           lightMode={isLight}

@@ -11,24 +11,28 @@ import {
   Text,
   SimpleGrid,
   useColorModeValue,
-  chakra
-} from '@chakra-ui/react'
-import { EmailIcon } from '@chakra-ui/icons'
-import Paragraph from '../components/paragraph'
-import { BioGroup, BioItem } from '../components/bio'
-import Section from '../components/section'
-import { IoLogoInstagram, IoMailOutline, IoTrophyOutline } from 'react-icons/io5'
+  chakra,
+} from "@chakra-ui/react";
+import { EmailIcon } from "@chakra-ui/icons";
+import Paragraph from "../components/paragraph";
+import { BioGroup, BioItem } from "../components/bio";
+import Section from "../components/section";
+import {
+  IoLogoInstagram,
+  IoMailOutline,
+  IoTrophyOutline,
+} from "react-icons/io5";
 
-const ProfileImage = chakra('img', {
-  shouldForwardProp: prop =>
-    ['width', 'height', 'src', 'alt', 'loading'].includes(prop)
-})
+const ProfileImage = chakra("img", {
+  shouldForwardProp: (prop) =>
+    ["width", "height", "src", "alt", "loading"].includes(prop),
+});
 
 const Home = () => {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-  const cardBg = useColorModeValue('whiteAlpha.600', 'whiteAlpha.100')
-  const cardBorder = useColorModeValue('blackAlpha.100', 'whiteAlpha.200')
-  const subTextColor = useColorModeValue('gray.600', 'whiteAlpha.700')
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const cardBg = useColorModeValue("whiteAlpha.600", "whiteAlpha.100");
+  const cardBorder = useColorModeValue("blackAlpha.100", "whiteAlpha.200");
+  const subTextColor = useColorModeValue("gray.600", "whiteAlpha.700");
 
   return (
     <Container maxW="container.sm">
@@ -38,17 +42,17 @@ const Home = () => {
         mb={6}
         p={3}
         textAlign="center"
-        bg={useColorModeValue('whiteAlpha.500', 'whiteAlpha.200')}
-        css={{ backdropFilter: 'blur(10px)' }}
+        bg={useColorModeValue("whiteAlpha.500", "whiteAlpha.200")}
+        css={{ backdropFilter: "blur(10px)" }}
       >
-        안녕하세요! 언어학과 컴퓨터공학의 접점을 탐구하는 김예원입니다 ✨
+        안녕하세요! 언어학과 컴퓨터공학의 접점을 탐구하는 김예원입니다
       </Box>
 
       {/* 프로필 헤더 (이름, 전공 요약, me.jpg 사진) */}
-      <Box display={{ md: 'flex' }} alignItems="center" mb={6}>
+      <Box display={{ md: "flex" }} alignItems="center" mb={6}>
         <Box flexGrow={1}>
           <Heading as="h2" variant="page-title">
-            김예원{' '}
+            김예원{" "}
             <Text
               as="span"
               fontSize="xl"
@@ -73,7 +77,7 @@ const Home = () => {
           textAlign="center"
         >
           <Box
-            borderColor={useColorModeValue('whiteAlpha.900', 'whiteAlpha.800')}
+            borderColor={useColorModeValue("whiteAlpha.900", "whiteAlpha.800")}
             borderWidth={2}
             borderStyle="solid"
             w="105px"
@@ -89,10 +93,10 @@ const Home = () => {
               width="105"
               height="105"
               style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'center 22%'
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center 22%",
               }}
             />
           </Box>
@@ -105,9 +109,11 @@ const Home = () => {
           About
         </Heading>
         <Paragraph>
-          한국외국어대학교에서{' '}
-          <strong>ELLT(English Linguistics &amp; Language Technology)학과</strong>를
-          전공하고, <strong>컴퓨터공학부</strong> 이중전공 및{' '}
+          한국외국어대학교에서{" "}
+          <strong>
+            ELLT(English Linguistics &amp; Language Technology)학과
+          </strong>
+          를 전공하고, <strong>컴퓨터공학부</strong> 이중전공 및{" "}
           <strong>중등영어교사 2급 교직이수</strong> 과정을 함께 밟고 있습니다.
           언어학·영어교육적 시각과 소프트웨어·AI 기술을 결합하여 학습자에게
           실질적인 도움을 줄 수 있는 언어공학 연구와 프로젝트에 깊은 관심을
@@ -137,7 +143,7 @@ const Home = () => {
           <BioItem>컴퓨터공학부 이중전공</BioItem>
           <BioItem>교직이수 (중등영어교사 2급 과정)</BioItem>
           <BioItem>
-            한국외국어대학교 <strong>ELLT학과 학생회</strong> 2년차 활동 · 현{' '}
+            한국외국어대학교 <strong>ELLT학과 학생회</strong> 2년차 활동 · 현{" "}
             <strong>홍보국 국장</strong>
           </BioItem>
         </BioGroup>
@@ -148,7 +154,7 @@ const Home = () => {
             부스 기획 및 운영)
           </BioItem>
           <BioItem>
-            APPLES 주최 <strong>HUFS Lingua Texpo</strong> 대회 Innovation Track{' '}
+            APPLES 주최 <strong>HUFS Lingua Texpo</strong> 대회 Innovation Track{" "}
             <strong>대상</strong> 수상
           </BioItem>
         </BioGroup>
@@ -171,7 +177,7 @@ const Home = () => {
           bg={cardBg}
           borderWidth="1px"
           borderColor={cardBorder}
-          css={{ backdropFilter: 'blur(6px)' }}
+          css={{ backdropFilter: "blur(6px)" }}
         >
           <Flex
             align="center"
@@ -202,8 +208,9 @@ const Home = () => {
           </Text>
           <Text fontSize="sm" lineHeight="1.75" color={subTextColor}>
             언어학/언어공학 학회 APPLES가 주최한 HUFS Lingua Texpo 대회의
-            Innovation Track에서 비원어민 영어 학습자의 발음을 자동으로 분석·평가하는
-            모델 연구를 수행하여 <strong>대상</strong>을 수상했습니다.
+            Innovation Track에서 비원어민 영어 학습자의 발음을 자동으로
+            분석·평가하는 모델 연구를 수행하여 <strong>대상</strong>을
+            수상했습니다.
           </Text>
         </Box>
         {/* 추후 다른 프로젝트를 추가할 때 위 Box 블록을 복사해서 아래에 이어 붙일 수 있습니다. */}
@@ -309,7 +316,7 @@ const Home = () => {
         </List>
       </Section>
     </Container>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

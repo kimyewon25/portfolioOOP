@@ -14,7 +14,7 @@ import {
 } from '@chakra-ui/react'
 import { HamburgerIcon } from '@chakra-ui/icons'
 import ThemeToggleButton from './theme-toggle-button'
-import { IoLogoInstagram } from 'react-icons/io5'
+import { IoLogoGithub, IoLogoInstagram } from 'react-icons/io5'
 
 const NavBar = props => {
   const linkColor = useColorModeValue('gray.800', 'whiteAlpha.900')
@@ -48,35 +48,53 @@ const NavBar = props => {
             as="nav"
             display={{ base: 'none', md: 'flex' }}
             ml={{ md: 4, lg: 8 }}
-            spacing={{ md: 1, lg: 3 }}
+            spacing={{ md: 1, lg: 2.5 }}
             whiteSpace="nowrap"
           >
             <Link href="#about" px={2} py={1} fontSize="sm" color={linkColor}>
               About
             </Link>
-            <Link href="#bio" px={2} py={1} fontSize="sm" color={linkColor}>
-              Bio
-            </Link>
             <Link href="#projects" px={2} py={1} fontSize="sm" color={linkColor}>
-              Project
+              Projects
             </Link>
-            <Link href="#language" px={2} py={1} fontSize="sm" color={linkColor}>
-              Language
+            <Link href="#skills" px={2} py={1} fontSize="sm" color={linkColor}>
+              Skills
             </Link>
             <Link
-              href="#certifications"
+              href="#activities"
               px={2}
               py={1}
               fontSize="sm"
               color={linkColor}
             >
-              Certifications
+              Activities
+            </Link>
+            <Link href="#journey" px={2} py={1} fontSize="sm" color={linkColor}>
+              Journey
+            </Link>
+            <Link href="#contact" px={2} py={1} fontSize="sm" color={linkColor}>
+              Contact
+            </Link>
+            <Link
+              href="https://github.com/kimyewon25"
+              target="_blank"
+              rel="noopener noreferrer"
+              display="inline-flex"
+              alignItems="center"
+              style={{ gap: 4 }}
+              px={2}
+              py={1}
+              fontSize="sm"
+              color={linkColor}
+            >
+              <IoLogoGithub />
+              GitHub
             </Link>
             <Link
               href="https://www.instagram.com/ye.onia"
               target="_blank"
               rel="noopener noreferrer"
-              display="inline-flex"
+              display={{ base: 'none', xl: 'inline-flex' }}
               alignItems="center"
               style={{ gap: 4 }}
               px={2}
@@ -104,22 +122,22 @@ const NavBar = props => {
               />
               <MenuList>
                 <MenuItem as={Link} href="#about">
-                  About
-                </MenuItem>
-                <MenuItem as={Link} href="#bio">
-                  Bio &amp; Activities
+                  02 · About
                 </MenuItem>
                 <MenuItem as={Link} href="#projects">
-                  Featured Project
+                  03 · Projects
                 </MenuItem>
-                <MenuItem as={Link} href="#language">
-                  Language
+                <MenuItem as={Link} href="#skills">
+                  04 · Skills &amp; Certifications
                 </MenuItem>
-                <MenuItem as={Link} href="#certifications">
-                  Certifications
+                <MenuItem as={Link} href="#activities">
+                  05 · Activities &amp; Leadership
                 </MenuItem>
-                <MenuItem as={Link} href="#web">
-                  On the web
+                <MenuItem as={Link} href="#journey">
+                  06 · Journey
+                </MenuItem>
+                <MenuItem as={Link} href="#contact">
+                  07 · Contact
                 </MenuItem>
               </MenuList>
             </Menu>

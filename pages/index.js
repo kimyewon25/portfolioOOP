@@ -160,7 +160,7 @@ const Home = () => {
             boxShadow="md"
           >
             <ProfileImage
-              src={`${basePath}/me.jpg`}
+              src={`${basePath}/me.jpg?v=2`}
               alt="김예원 프로필 사진"
               width="108"
               height="108"
@@ -168,7 +168,7 @@ const Home = () => {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: 'center 22%'
+                objectPosition: 'center center'
               }}
             />
           </Box>

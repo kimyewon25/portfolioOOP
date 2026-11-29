@@ -48,7 +48,6 @@ const ThemeToggleButton = () => {
         boxShadow: '0 0 0 2px #81e6d9'
       }}
     >
-      {/* 배경 양끝 비활성 아이콘 */}
       <Flex
         w="100%"
         px="6px"
@@ -61,7 +60,6 @@ const ThemeToggleButton = () => {
         <IoMoon size={12} />
       </Flex>
 
-      {/* 슬라이딩 썸(Thumb) */}
       <motion.div
         layout
         transition={{ type: 'spring', stiffness: 520, damping: 32 }}

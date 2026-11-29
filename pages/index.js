@@ -99,7 +99,6 @@ const Home = () => {
 
   return (
     <Container maxW="660px">
-      {/* 01 · INTRO */}
       <Box
         borderRadius="lg"
         mb={6}
@@ -119,7 +118,6 @@ const Home = () => {
         </Text>
       </Box>
 
-      {/* 프로필 헤더 */}
       <Box display={{ md: 'flex' }} alignItems="center" mb={5}>
         <Box flexGrow={1}>
           <Heading as="h2" variant="page-title">
@@ -175,7 +173,6 @@ const Home = () => {
         </Box>
       </Box>
 
-      {/* 인트로 요약 및 3대 정체성 축 */}
       <Box mb={8}>
         <Text fontSize="sm" lineHeight="1.8" color={subTextColor} mb={4}>
           안녕하세요. 한국외국어대학교 ELLT학과에 재학 중인 김예원입니다. 언어와
@@ -269,7 +266,6 @@ const Home = () => {
         </HStack>
       </Box>
 
-      {/* 02 · ABOUT */}
       <Section id="about" delay={0.1}>
         <SectionLabel step="02 · ABOUT" title="Who I Am" />
         <Paragraph>
@@ -288,7 +284,6 @@ const Home = () => {
           </Paragraph>
         </Box>
 
-        {/* Technical Interests */}
         <Box
           mt={5}
           p={4}
@@ -372,11 +367,9 @@ const Home = () => {
         </Box>
       </Section>
 
-      {/* 03 · PROJECTS */}
       <Section id="projects" delay={0.18}>
         <SectionLabel step="03 · PROJECTS" title="What I've Built" />
         <Stack spacing={4}>
-          {/* Project 01: LOPE / APPLES */}
           <Box
             p={5}
             borderRadius="lg"
@@ -462,7 +455,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* Project 02: Moana */}
           <Box
             p={5}
             borderRadius="lg"
@@ -566,7 +558,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* Project 03: Pintos */}
           <Box
             p={5}
             borderRadius="lg"
@@ -629,7 +620,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* Project 04: Mischief */}
           <Box
             p={5}
             borderRadius="lg"
@@ -694,12 +684,10 @@ const Home = () => {
         </Stack>
       </Section>
 
-      {/* 04 · SKILLS & CERTIFICATIONS */}
       <Section id="skills" delay={0.24}>
         <SectionLabel step="04 · SKILLS" title="Technical Skills" />
 
         <Stack spacing={4}>
-          {/* Programming Languages */}
           <Box>
             <Text fontSize="xs" fontWeight="bold" color={subTextColor} mb={2}>
               Programming Languages
@@ -748,7 +736,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* Frameworks & Tools */}
           <Box>
             <Text fontSize="xs" fontWeight="bold" color={subTextColor} mb={2}>
               Frameworks &amp; Tools
@@ -798,7 +785,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* AI & Data */}
           <Box>
             <Text fontSize="xs" fontWeight="bold" color={subTextColor} mb={2}>
               AI &amp; Data
@@ -821,7 +807,6 @@ const Home = () => {
             </Flex>
           </Box>
 
-          {/* Certifications */}
           <Box pt={2}>
             <Text fontSize="xs" fontWeight="bold" color={subTextColor} mb={2}>
               Certifications &amp; Proficiency
@@ -879,7 +864,6 @@ const Home = () => {
         </Stack>
       </Section>
 
-      {/* 05 · ACTIVITIES & LEADERSHIP */}
       <Section id="activities" delay={0.28}>
         <SectionLabel
           step="05 · ACTIVITIES"
@@ -977,7 +961,6 @@ const Home = () => {
         </Stack>
       </Section>
 
-      {/* 06 · JOURNEY */}
       <Section id="journey" delay={0.32}>
         <SectionLabel step="06 · JOURNEY" title="My Growth" />
         <Box>
@@ -1012,7 +995,6 @@ const Home = () => {
         </Box>
       </Section>
 
-      {/* 07 · CONTACT */}
       <Section id="contact" delay={0.36}>
         <SectionLabel step="07 · CONTACT" title="Let's Connect" />
         <List spacing={1}>

@@ -70,7 +70,6 @@ const VoxelBunny = () => {
     camera.position.copy(initialCameraPosition)
     camera.lookAt(target)
 
-    // Warm studio lighting tailored for PBR textured GLB + soft ground shadow
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.8)
     scene.add(ambientLight)
 
@@ -92,7 +91,6 @@ const VoxelBunny = () => {
     dirLight.shadow.bias = -0.0005
     scene.add(dirLight)
 
-    // Soft contact shadow receiver plane under the bunny
     const shadowPlaneGeo = new THREE.PlaneGeometry(6, 6)
     const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.22 })
     const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat)

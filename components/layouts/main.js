@@ -13,6 +13,8 @@ const LazyVoxelBunny = dynamic(() => import('../voxel-bunny'), {
 
 const Main = ({ children, router }) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+  const siteUrl = `https://kimyewon25.github.io${basePath}`
+  const ogImageUrl = `${siteUrl}/me.jpg?v=2`
   const isLight = useColorModeValue(true, false)
   const heroBaseGradient = useColorModeValue(
     'linear-gradient(180deg, #e7ece6 0%, #ede8dd 55%, #f0e7db 100%)',
@@ -37,14 +39,21 @@ const Main = ({ children, router }) => {
         />
         <meta name="author" content="김예원 (Yewon Kim)" />
         <meta property="og:site_name" content="김예원 (Yewon Kim)" />
-        <meta property="og:title" content="김예원 (Yewon Kim) - Homepage" />
+        <meta property="og:title" content="김예원 (Yewon Kim) - Portfolio" />
+        <meta
+          property="og:description"
+          content="Language × AI × Software Engineering | 한국외국어대학교 ELLT학과 & 컴퓨터공학부 김예원 포트폴리오"
+        />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${siteUrl}/`} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content={ogImageUrl} />
         <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
         <link rel="apple-touch-icon" href={`${basePath}/favicon.svg`} />
         <title>김예원 (Yewon Kim) - Homepage</title>
       </Head>
 
-      {/* 상단 DarkVeil 배경 + 하단 끊김 없는 그라데이션 연결 (마우스 인터랙션 OFF) */}
       <Box
         position="absolute"
         top={0}
@@ -71,7 +80,6 @@ const Main = ({ children, router }) => {
               'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 42%, rgba(0,0,0,0.3) 76%, rgba(0,0,0,0) 100%)'
           }}
         />
-        {/* 배경 딤드(Dimmed) 레이어 */}
         <Box
           position="absolute"
           inset={0}

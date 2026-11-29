@@ -2,7 +2,7 @@
 
 한국외국어대학교 ELLT(English Linguistics & Language Technology)학과 및 컴퓨터공학부 이중전공 포트폴리오 웹사이트입니다.
 
-- **Website**: [https://kimyewon25.github.io/portfolio/](https://kimyewon25.github.io/portfolio/)
+- **Website**: [https://kimyewon25.github.io/](https://kimyewon25.github.io/)
 
 ## Tech Stack
 

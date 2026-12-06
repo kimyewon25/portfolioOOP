@@ -17,11 +17,17 @@ npm install
 npm run dev
 ```
 
-## Build
+## Build & Test
 
 ```bash
 npm run build
+npm test
 ```
+
+## OOP Design & Local Submission
+
+- **설계 및 검증 문서**: [OOP_DESIGN.md](./OOP_DESIGN.md)
+- **로컬 보관 안내**: 본 과제 개선 코드, 테스트 스위트(`tests/*.test.mjs`) 및 설계 문서는 GitHub 원격 저장소에 푸시하지 않고 로컬 프로젝트 폴더(`portfolioOOP`) 내에만 보관됩니다.
 
 ---
 
